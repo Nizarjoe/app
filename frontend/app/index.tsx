@@ -75,7 +75,7 @@ export default function LoginScreen() {
           return;
         } else {
           // Invalid token, remove it
-          await AsyncStorage.removeItem('authToken');
+          await Storage.removeItem('authToken');
         }
       }
     } catch (error) {
