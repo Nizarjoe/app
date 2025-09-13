@@ -143,7 +143,7 @@ async def verify_auth(credentials: HTTPAuthorizationCredentials = Depends(securi
 
 # Financial Endpoints
 @api_router.post("/finance/record", response_model=FinancialRecord)
-async def create_financial_record(record: FinancialRecordCreate, credentials: HTTPAuthorizationCredentials = security):
+async def create_financial_record(record: FinancialRecordCreate, credentials: HTTPAuthorizationCredentials = Depends(security)):
     username = verify_token(credentials.credentials)
     if username is None:
         raise HTTPException(status_code=401, detail="Invalid token")
@@ -161,7 +161,7 @@ async def create_financial_record(record: FinancialRecordCreate, credentials: HT
     return financial_record
 
 @api_router.get("/finance/records", response_model=List[FinancialRecord])
-async def get_financial_records(credentials: HTTPAuthorizationCredentials = security):
+async def get_financial_records(credentials: HTTPAuthorizationCredentials = Depends(security)):
     username = verify_token(credentials.credentials)
     if username is None:
         raise HTTPException(status_code=401, detail="Invalid token")
@@ -175,7 +175,7 @@ async def get_financial_records(credentials: HTTPAuthorizationCredentials = secu
     return [FinancialRecord(**record) for record in records]
 
 @api_router.get("/finance/summary", response_model=FinancialSummary)
-async def get_financial_summary(credentials: HTTPAuthorizationCredentials = security):
+async def get_financial_summary(credentials: HTTPAuthorizationCredentials = Depends(security)):
     username = verify_token(credentials.credentials)
     if username is None:
         raise HTTPException(status_code=401, detail="Invalid token")
@@ -207,7 +207,7 @@ async def get_financial_summary(credentials: HTTPAuthorizationCredentials = secu
 
 # Schedule Endpoints
 @api_router.post("/schedule", response_model=Schedule)
-async def create_schedule(schedule: ScheduleCreate, credentials: HTTPAuthorizationCredentials = security):
+async def create_schedule(schedule: ScheduleCreate, credentials: HTTPAuthorizationCredentials = Depends(security)):
     username = verify_token(credentials.credentials)
     if username is None:
         raise HTTPException(status_code=401, detail="Invalid token")
@@ -225,7 +225,7 @@ async def create_schedule(schedule: ScheduleCreate, credentials: HTTPAuthorizati
     return schedule_obj
 
 @api_router.get("/schedule", response_model=List[Schedule])
-async def get_schedules(credentials: HTTPAuthorizationCredentials = security):
+async def get_schedules(credentials: HTTPAuthorizationCredentials = Depends(security)):
     username = verify_token(credentials.credentials)
     if username is None:
         raise HTTPException(status_code=401, detail="Invalid token")
@@ -239,7 +239,7 @@ async def get_schedules(credentials: HTTPAuthorizationCredentials = security):
     return [Schedule(**schedule) for schedule in schedules]
 
 @api_router.put("/schedule/{schedule_id}/complete")
-async def complete_schedule(schedule_id: str, credentials: HTTPAuthorizationCredentials = security):
+async def complete_schedule(schedule_id: str, credentials: HTTPAuthorizationCredentials = Depends(security)):
     username = verify_token(credentials.credentials)
     if username is None:
         raise HTTPException(status_code=401, detail="Invalid token")
