@@ -116,6 +116,9 @@ backend:
         - working: true
           agent: "main"
           comment: "JWT-based auth system implemented with user creation on first login. API tested successfully with curl."
+        - working: true
+          agent: "testing"
+          comment: "Comprehensive testing completed successfully. All 4 authentication tests passed: User Login/Registration, Token Verification, Invalid Token Handling, and User Data Isolation. Fixed critical FastAPI dependency injection issue where HTTPBearer was not properly configured with Depends()."
 
   - task: "Financial Management API"
     implemented: true
