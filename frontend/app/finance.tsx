@@ -17,7 +17,7 @@ import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { PieChart, BarChart } from 'react-native-gifted-charts';
-import Share from 'react-native-share';
+// import Share from 'react-native-share';
 
 interface FinancialRecord {
   id: string;
