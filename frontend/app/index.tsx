@@ -12,6 +12,38 @@ import {
   ActivityIndicator,
 } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { Platform } from 'react-native';
+
+// Web-compatible storage
+const Storage = {
+  async getItem(key: string) {
+    if (Platform.OS === 'web') {
+      return localStorage.getItem(key);
+    }
+    return AsyncStorage.getItem(key);
+  },
+  async setItem(key: string, value: string) {
+    if (Platform.OS === 'web') {
+      localStorage.setItem(key, value);
+      return;
+    }
+    return AsyncStorage.setItem(key, value);
+  },
+  async removeItem(key: string) {
+    if (Platform.OS === 'web') {
+      localStorage.removeItem(key);
+      return;
+    }
+    return AsyncStorage.removeItem(key);
+  },
+  async multiRemove(keys: string[]) {
+    if (Platform.OS === 'web') {
+      keys.forEach(key => localStorage.removeItem(key));
+      return;
+    }
+    return AsyncStorage.multiRemove(keys);
+  }
+};
 import { StatusBar } from 'expo-status-bar';
 import { router } from 'expo-router';
 
