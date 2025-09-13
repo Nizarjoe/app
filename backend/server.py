@@ -135,7 +135,7 @@ async def login(request: LoginRequest):
     return LoginResponse(success=True, token=access_token, message="Login successful")
 
 @api_router.get("/auth/verify")
-async def verify_auth(credentials: HTTPAuthorizationCredentials = security):
+async def verify_auth(credentials: HTTPAuthorizationCredentials = Depends(security)):
     username = verify_token(credentials.credentials)
     if username is None:
         raise HTTPException(status_code=401, detail="Invalid token")
