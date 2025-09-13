@@ -219,7 +219,6 @@ metadata:
 
 test_plan:
   current_focus:
-    - "Backend API endpoints testing"
     - "Frontend integration testing"
     - "Mobile-specific features (notifications, media access)"
   stuck_tasks: []
