@@ -61,7 +61,7 @@ export default function LoginScreen() {
 
   const checkExistingAuth = async () => {
     try {
-      const token = await AsyncStorage.getItem('authToken');
+      const token = await Storage.getItem('authToken');
       if (token) {
         // Verify token with backend
         const response = await fetch(`${API_URL}/api/auth/verify`, {
